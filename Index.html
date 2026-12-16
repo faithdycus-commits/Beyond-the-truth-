@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beyond — The Final Truth</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Georgia,serif}
+html,body{width:100%;overflow-x:hidden;background:#0f131a;color:#f1f4f8;min-height:100vh}
+.wrap{width:100%;max-width:600px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding:16px}
+header{text-align:center;padding:14px 44px;border-bottom:1px solid #263040;position:relative}
+h1{color:#e6c687;font-weight:400;font-size:1.8rem}
+.sub{color:#9aa7b8;font-size:.85rem;font-style:italic;margin-top:4px}
+.gear{position:absolute;right:0;top:16px;background:none;border:1px solid #263040;color:#9aa7b8;padding:5px 9px;border-radius:8px;font-size:.75rem}
+.note{background:rgba(230,198,135,.12);border:1px solid rgba(230,198,135,.25);color:#e8dcc4;font-size:.82rem;padding:10px;border-radius:10px;margin:12px 0;text-align:center;line-height:1.4}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:12px}
+.chip{background:#171d27;border:1px solid #263040;color:#9aa7b8;padding:6px 11px;border-radius:16px;font-size:.8rem}
+.chat{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding-bottom:14px}
+.msg{max-width:88%;padding:12px 14px;border-radius:14px;line-height:1.5;font-size:.95rem;white-space:pre-wrap}
+.ai{align-self:flex-start;background:#1a212c;border:1px solid #263040;border-left:3px solid #e6c687}
+.lbl{display:block;font-size:.7rem;text-transform:uppercase;color:#e6c687;margin-bottom:4px;font-family:sans-serif}
+.me{align-self:flex-end;background:#232d3d}
+.bar{display:flex;gap:8px;padding-top:10px;border-top:1px solid #263040}
+textarea{flex:1;background:#171d27;border:1px solid #263040;border-radius:10px;padding:10px;color:#fff;height:50px;resize:none;font-size:.95rem}
+.btn{background:#e6c687;color:#141820;border:none;border-radius:10px;padding:0 16px;font-weight:700}
+footer{text-align:center;font-size:.75rem;color:#9aa7b8;margin-top:10px}
+footer a{color:#e6c687}
+.bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);align-items:center;justify-content:center;padding:16px;z-index:10}
+.box{background:#171d27;border:1px solid #263040;border-radius:14px;padding:18px;width:100%;max-width:400px}
+.box input{width:100%;padding:9px;margin:10px 0;background:#0f131a;border:1px solid #263040;color:#fff;border-radius:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>Beyond</h1><div class="sub">The final truth — A mirror for your highest self</div><button class="gear" onclick="m.style.display='flex'">⚙ Key</button></header>
+<div class="note">A quiet sanctuary for special needs parents. Speak freely without guilt. <em>Avoid sharing full names or medical records.</em></div>
+<div class="chips">
+<button class="chip" onclick="q.value='I am terrified about what happens to my child when I am gone.'">Future fears</button>
+<button class="chip" onclick="q.value='I feel exhausted and guilty for losing my patience today.'">Exhaustion &amp; guilt</button>
+<button class="chip" onclick="q.value='Nobody truly understands what our daily life is like.'">Feeling alone</button>
+</div>
+<div class="chat" id="c"><div class="msg ai"><span class="lbl">Your Higher Self</span>Take a slow breath. You do not have to carry everything alone right now. What fear or unspoken truth is sitting heaviest on your chest?</div></div>
+<div class="bar"><textarea id="q" placeholder="Say what you can't say out loud..."></textarea><button class="btn" id="b" onclick="go()">Reflect</button></div>
+<footer>In crisis? Call or text <a href="tel:988">988</a> anytime, 24/7.</footer>
+</div>
+<div class="bg" id="m"><div class="box"><h3 style="color:#e6c687">Free Live AI Key</h3><p style="font-size:.82rem;color:#9aa7b8;margin-top:6px">Paste a Google Gemini API Key (optional):</p><input type="password" id="k" placeholder="AIzaSy..."><button class="btn" style="padding:8px 14px" onclick="localStorage.setItem('gk',k.value.trim());m.style.display='none'">Save</button> <button style="background:none;border:none;color:#9aa7b8;margin-left:8px" onclick="m.style.display='none'">Close</button></div></div>
+<script>
+const SYS="You are the user's Highest Self—a calm, wise, compassionate mirror speaking to a parent of a special needs child. Validate their weight without judgment or toxic positivity, and reflect back their inner strength in 2 short paragraphs.";
+function add(t,cls){const d=document.createElement("div");d.className="msg "+cls;d.innerHTML=cls==="ai"?'<span class="lbl">Your Higher Self</span>'+t.replace(/</g,"&lt;"):t.replace(/</g,"&lt;");c.appendChild(d);c.scrollTop=c.scrollHeight;return d}
+function fb(s){s=s.toLowerCase();if(s.includes("future")||s.includes("gone"))return"Your fear comes from fierce love. You do not have to solve the next twenty years tonight—right now your child is loved and safe with you.";if(s.includes("guilt")||s.includes("tired")||s.includes("patience"))return"You are human carrying a load few ever see. Running out of patience does not erase your devotion. Rest is how you keep showing up.";return"Hear the truth beneath your words: you are carrying an immense weight with deep grace. Take one steady breath—you only have to meet this single moment."}
+async function go(){const t=q.value.trim();if(!t)return;add(t,"me");q.value="";b.disabled=true;const d=add("Listening deeply...","ai");const key=localStorage.getItem("gk");const host=["generativelanguage","googleapis","com"].join(".");try{if(!key){await new Promise(r=>setTimeout(r,600));d.innerHTML='<span class="lbl">Your Higher Self</span>'+fb(t)}else{const r=await fetch("https://"+host+"/v1beta/models/gemini-2.5-flash:generateContent?key="+encodeURIComponent(key),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({systemInstruction:{parts:[{text:SYS}]},contents:[{role:"user",parts:[{text:t}]}]})});const j=await r.json();const ans=j?.candidates?.[0]?.content?.parts?.[0]?.text;d.innerHTML='<span class="lbl">Your Higher Self</span>'+(ans?ans.trim():fb(t))}}catch(e){d.innerHTML='<span class="lbl">Your Higher Self</span>'+fb(t)}b.disabled=false;c.scrollTop=c.scrollHeight}
+</script>
+</body>
+</html>
